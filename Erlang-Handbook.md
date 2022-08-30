@@ -426,11 +426,11 @@ También existen otras funciones como las siguientes.
 `list_to_binary/1`
 `list_to_float/1`
 `list_to_integer/1-2`
-`list_to_pid/1``
+`list_to_pid/1`
 `integer_to_binary/1-2` 
 `integer_to_list/1-2`
 `float_to_binary/1-2`
-`float_to_list/1-2``
+`float_to_list/1-2`
 `list_to_tuple/1` 
 `tuple_to_list/1`
 `maps:to_list/1` 
