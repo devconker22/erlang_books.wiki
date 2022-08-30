@@ -181,3 +181,119 @@ triviales como:
 [1]
 ```
 
+### Cadenas de texto
+Las cadenas de texto son un tipo específico de lista. Se trata de una
+lista homogénea de elementos representables como caracteres. Erlang
+detecta que si una lista en su totalidad cumple con esta premisa, es una
+cadena de caracteres.
+
+```bash
+> "Hola" = [72, 111, 108, 97].
+"Hola"
+
+> "Hola, " ++ "mundo!".
+"Hola, mundo!"
+
+```
+Una de las ventajas de la asignación única de Erlang es que si encuentra
+una variable no enlazada a ningún valor, automáticamente se enlaza
+al valor necesario para hacer cierta la ecuación. Erlang intenta hacer
+siempre iguales los elementos a ambos lados del signo de asignación.
+
+```bash
+> "Hola, " ++ A = "Hola, mundo!".
+"Hola, mundo!"
+> A.
+"mundo!"
+```
+
+### Listas binarias
+Las cadenas de caracteres se forman por conjuntos de enteros, es
+decir, se consume el doble de memoria para una cadena de caracteres
+almacenada en una lista en Erlang que si empleásemos una cadena de
+datos binarios.
+
+```bash
+> <<"Hola">>.
+<<"Hola">>
+> <<72, 111, $l, $a>>.
+<<"Hola">>
+
+> <<H:1/binary, T/binary>> = <<"Hola">>.
+<<"Hola">>
+> H.
+<<"H">>
+> T.
+<<"ola">>
+
+
+> A = <<"Hola ">>.
+<<"Hola ">>
+> B = <<"mundo!">>.
+<<"mundo!">>
+> C = <<A/binary, B/binary>>.
+<<"Hola mundo!">>
+
+> byte_size(A).
+5
+> byte_size(B).
+6
+> byte_size(C).
+11
+
+```
+### Tuplas
+
+```bash
+{ "/home/yo", "texto.txt", 120, {{2011, 11, 20}, {0, 0, 0}} }.
+
+{date(), time()}.
+{{2011,12,6},{22,5,17}}
+
+```
+#### Funciones para tuplas.
+```bash
+> setelement(2, {a, b, c}, 'B').
+{a,'B',c}
+
+> erlang:append_element({a, b, c}, d).
+{a,b,c,d}
+
+> element(1, {a, b, c}).
+a
+
+> erlang:delete_element(2,{a,b,c}).
+{a,c}
+
+```
+### Listas de Propiedades
+Una lista de propiedades es una lista de tuplas de dos elementos:
+clave y valor. O tan solo clave para indicar la existencia de ese valor
+como booleano. Se gestiona mediante la librería proplists. Las listas
+de propiedades son muy usadas para almacenar configuraciones o en
+general cualquier información variable que se requiera almacenar.
+
+```bash
+A = [{path, "/"}, debug, {days, 7}].
+
+> proplists:get_value(debug, A).
+true
+
+proplists:get_bool(debug, A).
+true
+> proplists:get_bool(days, A).
+false
+
+
+> Meses = [
+{enero, 31}, {febrero, 28}, {marzo, 31},
+{abril, 30}, {mayo, 31}, {junio, 30},
+{julio, 31}, {agosto, 31}, {septiembre, 30},
+{octubre, 31}, {noviembre, 30}, {diciembre, 31}
+].
+> proplists:get_value(enero, Meses).
+31
+> proplists:get_value(junio, Meses).
+30
+```
+
