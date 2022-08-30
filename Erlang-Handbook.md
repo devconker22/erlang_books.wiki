@@ -436,5 +436,40 @@ También existen otras funciones como las siguientes.
 `maps:to_list/1` 
 `maps:from_list/1`
 
+### Imprimiendo pantalla
 
+```bash
+> io:format("Hola mundo!").
+Hola mundo!ok
+
+> io:format("[~c,~5c,~5.3c,~-5.3c]~n", [$a,$b,$c,$d]).
+[a,bbbbb, ccc,ddd ]
+ok
+
+> io:format("[~c,~5c,~5.1c,~-5.3c]~n", [$a,$b,$c,$d]).
+[a,bbbbb,    c,ddd  ]
+ok
+
+> io:format("[~7.2e,~7.2f,~7.4g]", [10.1,10.1,10.1]).
+[ 1.0e+1, 10.10, 10.10]ok
+> Args = [10000.67, 10123.23, 1220.32],
+> io:format("~11.7e | ~11.3f | ~11.7g ", Args).
+1.000067e+4 | 10123.230 | 1220.320 ok
+
+> Hola = "Hola mundo!",
+> io:format("[~s,~-7s,~-7.5s]", [Hola, Hola, Hola]).
+[Hola mundo!,Hola mu,Hola ]ok
+
+> Data = [{hola,mundo},10,"hola",mundo],
+> io:format("[~w,~w,~w,~w]~n", Data).
+[{hola,mundo},10,[104,111,108,97],mundo]
+ok
+
+> io:format("[~W]", [[1,2,3,4,5],3]).
+[[1,2|...]]ok
+
+> io:format("[~.2b,~.16x,~.16#]", [21,21,"0x",21]).
+[10101,0x15,16#15]ok
+
+```
 
