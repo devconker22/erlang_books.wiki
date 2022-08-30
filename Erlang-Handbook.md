@@ -297,3 +297,144 @@ false
 30
 ```
 
+### Registros
+Los registros son un tipo específico de tupla que facilita el acceso a
+los datos individuales dentro de la misma mediante un nombre y una
+sintaxis de acceso mucho más cómoda para el programador. Por ejemplo,
+el preprocesador puede proporcionarnos información en caso de escribir
+el nombre de un campo no existente para el registro a través de un fallo
+de compilación.
+
+```bash
+rd(agenda, {nombre, apellidos, telefono}).
+
+rd(agenda, {nombre, apellidos="", telefono}).
+
+#agenda{}.
+#agenda{nombre=undefined, appellidos=[], telefono=undefined}
+
+#agenda{_=nodefinido}.
+#agenda{nombre=nodefinido, apellidos=nodefinido, telefono=nodefinido}
+> #agenda{nombre="Manuel",_=no}
+#agenda{nombre = "Manuel",apellidos = no,telefono = no}
+```
+Veamos con una pequeña prueba que si creamos una tupla A, Erlang
+la reconoce como tupla de cuatro elementos. Si cargamos después el
+archivo registros.hrl cuyo contenido es la definición del registro
+agenda el tratamiento de la tupla se modifica automáticamente y
+ya podemos emplear la notación para registros de los ejemplos
+subsiguientes:
+
+```bash
+> A = {agenda, "Manuel", "Rubio", 666666666}.
+{agenda,"Manuel","Rubio",666666666}
+> rr("registros.hrl").
+[agenda]
+> A.
+#agenda{nombre = "Manuel",apellidos = "Rubio",
+telefono = 666666666}
+
+
+> A#agenda.nombre.
+"Manuel"
+> A#agenda.telefono.
+666666666
+> A#agenda{telefono = 911232323}.
+#agenda{nombre = "Manuel",apellidos = "Rubio",
+telefono = 911232323}
+> #agenda{nombre = "Juan Antonio", apellidos = "Rubio"}.
+#agenda{nombre = "Juan Antonio",apellidos = "Rubio",
+telefono = undefined}
+
+
+```
+
+### Mapas
+Los mapas son estructuras de datos. Cada elemento se almacena bajo un
+índice o clave y contiene un valor. El índice puede ser de cualquier tipo al
+igual que su contenido. 
+
+```bash
+> M = #{ nombre => "Manuel" }.
+#{nombre => "Manuel"}
+
+> M2 = M#{ apellido => "Rubio" }.
+#{apellido => "Rubio",nombre => "Manuel"}
+
+> M3 = M2#{ nombre := "Juan" }.
+#{apellido => "Rubio",nombre => "Juan"}
+> M4 = M3#{ telefono := 666555444 }.
+** exception error: bad key: telefono
+in function maps:update/3
+called as maps:update(telefono,666555444,#{apellido
+=> "Rubio",nombre => "Juan"})
+*** argument 3: not a map
+
+
+> #{ nombre := Nombre } = M3.
+#{apellido => "Rubio",nombre => "Juan"}
+> Nombre.
+"Juan"
+
+```
+#### Funciones de Maps
+
+```bash
+> maps:remove(nombre, M3).
+#{apellido => "Rubio"}
+> maps:get(nombre, M3).
+"Juan"
+> is_map(M3).
+true
+> map_size(M3).
+2
+> maps:keys(M3)
+[apellido,nombre]
+> is_map_key(nombre, M3).
+true
+```
+
+### Conversión de datos
+
+```bash
+> list_to_integer(101).
+101
+> list_to_integer("101", 2).
+5
+> list_to_integer("101", 8).
+65
+> list_to_integer("101", 16).
+257
+> list_to_integer("101", 36).
+1297
+> list_to_integer("101", 64).
+** exception error: bad argument
+in function list_to_integer/2
+called as list_to_integer("101",64)
+*** argument 2: not an integer in the range 2 through 36
+
+```
+También existen otras funciones como las siguientes.
+
+`atom_to_list/1`
+`atom_to_binary/2`
+`binary_to_atom/2`
+`binary_to_float/1`
+`binary_to_integer/1-2`
+`binary_to_list/1-3`
+`list_to_atom/1` 
+`list_to_binary/1`
+`list_to_float/1`
+`list_to_integer/1-2`
+`list_to_pid/1``
+`integer_to_binary/1-2` 
+`integer_to_list/1-2`
+`float_to_binary/1-2`
+`float_to_list/1-2``
+`list_to_tuple/1` 
+`tuple_to_list/1`
+`maps:to_list/1` 
+`maps:from_list/1`
+
+
+
