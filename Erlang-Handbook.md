@@ -555,5 +555,170 @@ de 1970. Esto da la posibilidad de dar fechas anteriores a 1970.
 7
 > (bnot 2#101) band 2#11.
 2
+
+
+> C1 = 2 > 1.
+true
+> C2 = 1 > 2.
+false
+> C1 and C2.
+false
+> C1 or C2.
+true
+> C3 = 3 =:= (1 + 2).
+true
+> C1 and (C2 or C3).
+true
+
+is_list(List) andalso length(List)
+
 ```
 
+Operador Description
+: -> Ejecución de funciones
+# -> Resolución de registros
++ - bnot not -> Unitarios
+/ * div rem band and -> División, Multiplicación e Y lógico.
++ - bor bxor bsl bsr or xor -> Suma, resta y O inclusivo y exclusivo.
+++ -- -> Agrega/Sustrae de conjuntos/listas.
+== /= =< < >= > =:= =/= -> Comparaciones.
+andalso -> Y lógico con evaluación por cortocircuito.
+orelse -> O lógico con evaluación por cortocircuito.
+= ! -> Asignación y Paso de mensaje.
+catch -> Captura de errores.
+
+### Concordancia (match)
+
+```bash
+[A, B, C] = [1, 2, 3]
+
+{A,_,C} = {1,2,3}
+
+```
+
+### Estructura case
+
+```bash
+> TipoImpuesto = irpf,
+> Impuesto = case TipoImpuesto of
+irpf -> 0.25;
+iva -> 0.18;
+_ -> 0
+end.
+0.25
+
+> Resultado = case Fecha of
+{D,M,A} ->
+integer_to_list(A) ++ "-" ++
+integer_to_list(M) ++ "-" ++
+integer_to_list(D);
+<<Dia:2/binary,"/",Mes:2/binary,"/",Agno:4/binary>> ->
+binary_to_list(Agno) ++ "-" ++
+binary_to_list(Mes) ++ "-" ++
+binary_to_list(Dia);
+_ ->
+""
+end.
+
+
+case Fecha of
+{D,M,A} ->
+Resultado = integer_to_list(A) ++ "-" ++
+integer_to_list(M) ++ "-" ++
+integer_to_list(D);
+<<Dia:2/binary,"/",Mes:2/binary,"/",
+Agno:4/binary>> ->
+Resultado =
+binary_to_list(Agno) ++ "-" ++
+binary_to_list(Mes) ++ "-" ++
+binary_to_list(Dia);
+_ ->
+Resultado = ""
+end.
+
+> Resultado = case Fecha of
+{D,M,A} when is_integer(D),
+is_integer(M), is_integer(A) ->
+integer_to_list(A) ++ "-" ++
+integer_to_list(M) ++ "-" ++
+integer_to_list(D);
+<<Dia:2/binary,"/",Mes:2/binary,"/",Agno:4/binary>> ->
+binary_to_list(Agno) ++ "-" ++
+binary_to_list(Mes) ++ "-" ++
+binary_to_list(Dia);
+_ ->
+""
+end.
+```
+
+Para las guardas se pueden emplear tanto "," como and, o andalso, en
+caso de que se quiera el comportamiento del y lógico; o ";", or o orelse,
+para conseguir el comportamiento del o inclusivo lógico.
+La diferencia entre los signos "," y ";" con andalso y orelse es que
+los signos capturan excepciones. Es decir mediante el uso de los
+signos de puntuación se ignorarán los fallos que puedan suceder en la
+evaluación, continuando con la evaluación de lo siguiente. Para aclarar
+mejor las diferencias veamos tres ejemplos de código similares pero que
+funcionan de forma bastante diferente:
+
+```bash
+> case a of
+> _ when (a+1)=:=a or b=:=b -> ok;
+> _ -> fail
+> end.
+* 1: syntax error before: '=:='
+> case a of
+> _ when (a+1)=:=a orelse b=:=b -> ok;
+> _ -> fail
+> end.
+fail
+> case a of
+> _ when (a+1)=:=a ; b=:=b -> ok;
+> _ -> fail
+> end.
+ok
+```
+El uso de or nos da directamente un error de ejecución, ya que estamos
+sumando 1 a un átomo llamado a, y esa acción origina un error de tipo
+bad argument in arithmetic expression. Mediante el uso de orelse no
+obtenemos ningún error, pero la primera comprobación se ignora en su
+totalidad por ser errónea, pasando a evaluar el siguiente bloque que
+devuelve fail. Por último, con el signo ;, en lugar de tomar ese resultado
+como no válido e invalidar toda la comprobación como el caso anterior,
+solo da como inválida la primera parte y pasa a comprobar el siguiente
+predicado, considerando que la primera parte retorna false. Es mejor no
+emplear los signos a menos que sepamos exactamente lo que estamos
+consiguiendo.
+
+### If
+
+```bash
+> Caso = if
+> D >= 1 andalso D =< 10 -> caso1;
+> D >= 11 andalso D =< 20 -> caso2;
+> true -> unknown
+> end.
+```
+
+### Listas de Comprensión
+
+```bash
+> [ X || X <- [1,2,3,4,5], X rem 2 =:= 0 ].
+[2,4]
+```
+Si lo expresamos en lenguaje natural sería: [ Dame X || Donde X es un
+elemento de la lista <- [1,2,3,4,5], tal que la condición X rem 2 =:= 0 se
+cumpla ]
+
+```bash
+> [ X || <<X/integer>> <= <<1,2,3,4,5>>,
+X rem 2 =:= 0 ].
+[2,4]
+
+> A = [[1,1],[2,2],[3,3],[4,4],[5,5],[6,6]].
+[[1,1],[2,2],[3,3],[4,4],[5,5],[6,6]]
+> [ X || [Y, X] <- A, Y rem 2 =:= 0, X >= 4 ].
+[4,6]
+
+
+```
