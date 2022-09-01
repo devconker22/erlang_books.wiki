@@ -573,7 +573,7 @@ true
 is_list(List) andalso length(List)
 
 ```
-
+```bash
 Operador Description
 : -> Ejecución de funciones
 # -> Resolución de registros
@@ -586,6 +586,7 @@ andalso -> Y lógico con evaluación por cortocircuito.
 orelse -> O lógico con evaluación por cortocircuito.
 = ! -> Asignación y Paso de mensaje.
 catch -> Captura de errores.
+```
 
 ### Concordancia (match)
 
