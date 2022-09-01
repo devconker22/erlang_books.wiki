@@ -472,4 +472,88 @@ ok
 [10101,0x15,16#15]ok
 
 ```
+## Tiempo real
+
+### Tipos de Datos de Fechas y Horas
+
+Fecha
+> erlang:localtime().
+{{2022,8,31},{21,23,14}}
+
+> erlang:time().     
+{21,23,20}
+
+> erlang:date().
+{2022,8,31}
+```
+Hay otras funciones como os:timestamp/0 que retornan la fecha y
+hora actuales en una tupla {MegaSeconds, Seconds, MicroSeconds} en
+formato POSIX1, con lo que el cálculo de la hora en un solo entero se
+haría así:
+
+```bash
+> {M,S,_} = os:timestamp(), M*1000000+S.
+```
+
+Indicar también que las fechas pueden ser convertidas o empleadas en
+formato UTC (o GMT) con `erlang:localtime_to_universaltime/1`
+o viceversa `erlang:universaltime_to_localtime/1`
+
+El módulo calendar provee una serie de funciones que
+permiten averiguar si el año introducido es bisiesto
+`is_leap_year/1`, el día de la semana de una fecha concreta
+`iso_week_number/0` e `iso_week_number/1`, el último día
+del mes `last_day_of_the_month/2` y más aún. Este módulo,
+además, tiene la capacidad de trabajar con segundos gregorianos
+en lugar de POSIX. El número obtenido en segundos (para
+representación interna) es contado desde el año cero, en lugar
+de 1970. Esto da la posibilidad de dar fechas anteriores a 1970.
+
+### Tiempo monótono
+
+```bash
+> erlang:now().
+{1661,999421,275628}
+````
+
+## Expresiones,Estructuras y Excepciones
+
+### Expresiones aritméticas
+
+```bash
+> 2 + 2.
+4
+> 2 - 2.
+0
+> 2 * 3.
+6
+> 10 / 3.
+3.3333333333333335
+> 10 div 3.
+3
+> 10 rem 3.
+1
+
+> 2 * 3 + 1.
+7
+> 2 * (3 + 1).
+8
+> 3 * 3 * 3.
+27
+```
+
+### Expresiones lógicas
+
+```bash
+> 1 bxor 2.
+3
+> 1 bxor 3.
+2
+> 3 band 6.
+2
+> 2#011 bor 2#100.
+7
+> (bnot 2#101) band 2#11.
+2
+```
 
