@@ -90,8 +90,7 @@ Es posible expresar números con base 2, 8, 16, etc.
 `16#1AE3.`
 
 ### Variables
-El formato de las variables se inicia con una letra mayúscula, seguida de
-tantas letras, números y subrayados como se necesiten o deseen.
+El formato de las variables se inicia con una letra mayúscula, seguida de tantas letras, números y subrayados como se necesiten o deseen.
 
 ```bash
 > Pi = 3.1415.
@@ -109,8 +108,7 @@ true
 10.4
 ```
 
-Si en un momento dado, queremos que Base tenga el valor 3 en lugar del
-valor 2 inicialmente asignado veríamos lo siguiente:
+Si en un momento dado, queremos que Base tenga el valor 3 en lugar del valor 2 inicialmente asignado veríamos lo siguiente:
 
 ```bash
 > Base = 2.
@@ -128,9 +126,7 @@ ok
 ```
 
 ### Listas
-Las listas en Erlang son vectores de información heterogénea, es decir,
-pueden contener información de distintos tipos, ya sean números,
-átomos, tuplas u otras listas.
+Las listas en Erlang son vectores de información heterogénea, es decir, pueden contener información de distintos tipos, ya sean números, átomos, tuplas u otras listas.
 
 ```bash
 > [ 1, 2, 3, 4, 5 ].
@@ -162,9 +158,7 @@ Es posible recorrer una lista tomando valores de la cabecera dejando el resto en
 > T2.
 [3,4]
 ```
-De esta forma tan sencilla la implementación de los conocidos
-algoritmos de push y pop de inserción y extracción en pilas resultan tan
-triviales como:
+De esta forma tan sencilla la implementación de los conocidos algoritmos de push y pop de inserción y extracción en pilas resultan tan triviales como:
 
 ```bash
 > Lista = [].
@@ -182,10 +176,7 @@ triviales como:
 ```
 
 ### Cadenas de texto
-Las cadenas de texto son un tipo específico de lista. Se trata de una
-lista homogénea de elementos representables como caracteres. Erlang
-detecta que si una lista en su totalidad cumple con esta premisa, es una
-cadena de caracteres.
+Las cadenas de texto son un tipo específico de lista. Se trata de una lista homogénea de elementos representables como caracteres. Erlang detecta que si una lista en su totalidad cumple con esta premisa, es una cadena de caracteres.
 
 ```bash
 > "Hola" = [72, 111, 108, 97].
@@ -195,10 +186,7 @@ cadena de caracteres.
 "Hola, mundo!"
 
 ```
-Una de las ventajas de la asignación única de Erlang es que si encuentra
-una variable no enlazada a ningún valor, automáticamente se enlaza
-al valor necesario para hacer cierta la ecuación. Erlang intenta hacer
-siempre iguales los elementos a ambos lados del signo de asignación.
+Una de las ventajas de la asignación única de Erlang es que si encuentra una variable no enlazada a ningún valor, automáticamente se enlaza al valor necesario para hacer cierta la ecuación. Erlang intenta hacer siempre iguales los elementos a ambos lados del signo de asignación.
 
 ```bash
 > "Hola, " ++ A = "Hola, mundo!".
@@ -208,10 +196,7 @@ siempre iguales los elementos a ambos lados del signo de asignación.
 ```
 
 ### Listas binarias
-Las cadenas de caracteres se forman por conjuntos de enteros, es
-decir, se consume el doble de memoria para una cadena de caracteres
-almacenada en una lista en Erlang que si empleásemos una cadena de
-datos binarios.
+Las cadenas de caracteres se forman por conjuntos de enteros, es decir, se consume el doble de memoria para una cadena de caracteres almacenada en una lista en Erlang que si empleásemos una cadena de datos binarios.
 
 ```bash
 > <<"Hola">>.
@@ -267,11 +252,7 @@ a
 
 ```
 ### Listas de Propiedades
-Una lista de propiedades es una lista de tuplas de dos elementos:
-clave y valor. O tan solo clave para indicar la existencia de ese valor
-como booleano. Se gestiona mediante la librería proplists. Las listas
-de propiedades son muy usadas para almacenar configuraciones o en
-general cualquier información variable que se requiera almacenar.
+Una lista de propiedades es una lista de tuplas de dos elementos: clave y valor. O tan solo clave para indicar la existencia de ese valor como booleano. Se gestiona mediante la librería proplists. Las listas de propiedades son muy usadas para almacenar configuraciones o en general cualquier información variable que se requiera almacenar.
 
 ```bash
 A = [{path, "/"}, debug, {days, 7}].
@@ -486,28 +467,15 @@ Fecha
 > erlang:date().
 {2022,8,31}
 ```
-Hay otras funciones como os:timestamp/0 que retornan la fecha y
-hora actuales en una tupla {MegaSeconds, Seconds, MicroSeconds} en
-formato POSIX1, con lo que el cálculo de la hora en un solo entero se
-haría así:
+Hay otras funciones como os:timestamp/0 que retornan la fecha y hora actuales en una tupla {MegaSeconds, Seconds, MicroSeconds} en formato POSIX1, con lo que el cálculo de la hora en un solo entero se haría así:
 
 ```bash
 > {M,S,_} = os:timestamp(), M*1000000+S.
 ```
 
-Indicar también que las fechas pueden ser convertidas o empleadas en
-formato UTC (o GMT) con `erlang:localtime_to_universaltime/1`
-o viceversa `erlang:universaltime_to_localtime/1`
+Indicar también que las fechas pueden ser convertidas o empleadas en formato UTC (o GMT) con `erlang:localtime_to_universaltime/1` o viceversa `erlang:universaltime_to_localtime/1`
 
-El módulo calendar provee una serie de funciones que
-permiten averiguar si el año introducido es bisiesto
-`is_leap_year/1`, el día de la semana de una fecha concreta
-`iso_week_number/0` e `iso_week_number/1`, el último día
-del mes `last_day_of_the_month/2` y más aún. Este módulo,
-además, tiene la capacidad de trabajar con segundos gregorianos
-en lugar de POSIX. El número obtenido en segundos (para
-representación interna) es contado desde el año cero, en lugar
-de 1970. Esto da la posibilidad de dar fechas anteriores a 1970.
+El módulo calendar provee una serie de funciones que permiten averiguar si el año introducido es bisiesto `is_leap_year/1`, el día de la semana de una fecha concreta `iso_week_number/0` e `iso_week_number/1`, el último día del mes `last_day_of_the_month/2` y más aún. Este módulo, además, tiene la capacidad de trabajar con segundos gregorianos en lugar de POSIX. El número obtenido en segundos (para representación interna) es contado desde el año cero, en lugar de 1970. Esto da la posibilidad de dar fechas anteriores a 1970.
 
 ### Tiempo monótono
 
@@ -652,15 +620,7 @@ _ ->
 end.
 ```
 
-Para las guardas se pueden emplear tanto "," como and, o andalso, en
-caso de que se quiera el comportamiento del y lógico; o ";", or o orelse,
-para conseguir el comportamiento del o inclusivo lógico.
-La diferencia entre los signos "," y ";" con andalso y orelse es que
-los signos capturan excepciones. Es decir mediante el uso de los
-signos de puntuación se ignorarán los fallos que puedan suceder en la
-evaluación, continuando con la evaluación de lo siguiente. Para aclarar
-mejor las diferencias veamos tres ejemplos de código similares pero que
-funcionan de forma bastante diferente:
+Para las guardas se pueden emplear tanto "," como and, o andalso, en caso de que se quiera el comportamiento del y lógico; o ";", or o orelse, para conseguir el comportamiento del o inclusivo lógico. La diferencia entre los signos "," y ";" con andalso y orelse es que los signos capturan excepciones. Es decir mediante el uso de los signos de puntuación se ignorarán los fallos que puedan suceder en la evaluación, continuando con la evaluación de lo siguiente. Para aclarar mejor las diferencias veamos tres ejemplos de código similares pero que funcionan de forma bastante diferente:
 
 ```bash
 > case a of
@@ -679,17 +639,7 @@ fail
 > end.
 ok
 ```
-El uso de or nos da directamente un error de ejecución, ya que estamos
-sumando 1 a un átomo llamado a, y esa acción origina un error de tipo
-bad argument in arithmetic expression. Mediante el uso de orelse no
-obtenemos ningún error, pero la primera comprobación se ignora en su
-totalidad por ser errónea, pasando a evaluar el siguiente bloque que
-devuelve fail. Por último, con el signo ;, en lugar de tomar ese resultado
-como no válido e invalidar toda la comprobación como el caso anterior,
-solo da como inválida la primera parte y pasa a comprobar el siguiente
-predicado, considerando que la primera parte retorna false. Es mejor no
-emplear los signos a menos que sepamos exactamente lo que estamos
-consiguiendo.
+El uso de or nos da directamente un error de ejecución, ya que estamos sumando 1 a un átomo llamado a, y esa acción origina un error de tipo bad argument in arithmetic expression. Mediante el uso de orelse no obtenemos ningún error, pero la primera comprobación se ignora en su totalidad por ser errónea, pasando a evaluar el siguiente bloque que devuelve fail. Por último, con el signo ;, en lugar de tomar ese resultado como no válido e invalidar toda la comprobación como el caso anterior, solo da como inválida la primera parte y pasa a comprobar el siguiente predicado, considerando que la primera parte retorna false. Es mejor no emplear los signos a menos que sepamos exactamente lo que estamos consiguiendo.
 
 ### If
 
@@ -707,9 +657,7 @@ consiguiendo.
 > [ X || X <- [1,2,3,4,5], X rem 2 =:= 0 ].
 [2,4]
 ```
-Si lo expresamos en lenguaje natural sería: [ Dame X || Donde X es un
-elemento de la lista <- [1,2,3,4,5], tal que la condición X rem 2 =:= 0 se
-cumpla ]
+Si lo expresamos en lenguaje natural sería: [ Dame X || Donde X es un elemento de la lista <- [1,2,3,4,5], tal que la condición X rem 2 =:= 0 se cumpla ]
 
 ```bash
 > [ X || <<X/integer>> <= <<1,2,3,4,5>>,
@@ -723,3 +671,51 @@ X rem 2 =:= 0 ].
 
 
 ```
+### Listas de comprensión Binarias
+El tipo de dato binario también dispone de la posibilidad de emplear listas de compresión que tengan origen binario.
+
+```bash
+> << <<A/binary>> || <<A:1/binary>> <= <<"(+34) 91 234 45
+68">>,
+> A >= <<"0">> andalso A =< <<"9">> orelse A =:= <<"+">>
+>>.
+<<"+34912344568">>
+```
+También permite convertir de minúsculas a mayúsculas restando la distancia entre mayúsculas y minúsculas dentro de la tabla ASCII
+
+```bash
+> Msg = <<"hola a todos!">>,
+> << <<(
+> if A >= $a andalso A =< $z ->
+> <<(A - 32):8/integer>>;
+> true ->
+> <<A:8/integer>>
+> end)/binary>> || <<A:8/integer>> <= Msg >>.
+<<"HOLA A TODOS!>>
+```
+
+### Bloques funcionales
+Una de las estructuras más curiosa de Erlang es el bloque funcional. Este bloque se crea para aislar un fragmento que queremos resaltar del resto del código por motivos de semántica.
+
+```bash
+> A = begin
+> {MS,S,MiS} = now(),
+> MS * 1000000 + S + MiS / 1000000.0
+> end.
+1416520054.087643
+```
+
+## Excepciones
+Erlang es tolerante a fallos. Esto le viene dado por el empleo de procesos en lugar de hilos y por la carencia de un estado global mutable. Si un proceso muere y deja su estado de memoria corrupto no afectará a otros procesos puesto que este estado no está compartido.
+
+
+
+
+
+
+
+
+
+
+
+
