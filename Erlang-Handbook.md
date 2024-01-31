@@ -705,17 +705,86 @@ Una de las estructuras más curiosa de Erlang es el bloque funcional. Este bloqu
 1416520054.087643
 ```
 
-## Excepciones
+### Excepciones
 Erlang es tolerante a fallos. Esto le viene dado por el empleo de procesos en lugar de hilos y por la carencia de un estado global mutable. Si un proceso muere y deja su estado de memoria corrupto no afectará a otros procesos puesto que este estado no está compartido.
 
+```bash
+> 1 = a.
+** exception error: no match of right hand side value a
+> catch 1 = a.
+{'EXIT',{{badmatch,a},[{erl_eval,expr,3}]}}
+```
 
+```bash
+> case catch 1 = a of
+> true -> caso1;
+> false -> caso2;
+> {'EXIT',Error} -> casoError
+> end.
+casoError
+```
 
+#### Lanzar una excepción
 
+Hay veces que en lugar de capturar una excepción conviene provocarla. Por ejemplo para realizar una salida forzada de un algoritmo de alto coste
+o finalizar la ejecución de un código que ha encontrado un error fatal pero conocido por parte del programador. Esto se puede hacer de muchas
+maneras. Podemos emplear asertos (afirmaciones que se toman como axioma) para generar una excepción en ese punto. 
 
+```bash
+> throw({fallo, "Esto ha fallado"}).`
+** exception throw: {fallo,"Esto ha fallado"}
+```
+#### La estructura try...catch
 
+try…catch es la forma correcta de tratar los errores en caso de necesitar hacerlo, siendo más clara y potente que catch. La parte try se antepone a la ejecución ejecución del código a ser controlado u observado por la estructura y en caso del lanzamiento de cualquier excepción o error, podemos atrapar estas excepciones en la sección catch
 
+```bash
+> try
+> a = 1
+> catch
+> throw:Term -> Term;
+> exit:Razon -> Razon;
+> error:Razon -> Razon
+> end.
+{badmatch,1}
+```
 
+```bash
+> try
+> a = 1
+> catch
+> error:Razon:Pila -> {Razon, Pila}
+> end.
+{{badmatch,1},
+[{erl_eval,expr,5,[{file,"erl_eval.erl"},{line,450}]},
+{erl_eval,try_clauses,8,[{file,"erl_eval.erl"},{line,919}]},
+{shell,exprs,7,[{file,"shell.erl"},{line,686}]},
+{shell,eval_exprs,7,[{file,"shell.erl"},{line,642}]},
+{shell,eval_loop,3,[{file,"shell.erl"},{line,627}]}]}
+```
+Esta sentencia presenta también una zona en la que poder ejecutar
+acciones que se lleven a cabo tanto si el código falla como si no e incluso
+si el error no es capturado. Esta sección recibe el nombre de after, y es
+un bloque de código que se agrega tras catch
 
+```bash
+> try
+> a=1
+> after
+> io:format("Adios~n")
+> end.
+Adios
+** exception error: no match of right hand side value 1
+```
+Otra forma posible para try…catch es como estructura case. Es decir, si
+agregamos una sola expresión y tras ella la palabra clave of podemos
+agregar cláusulas de concordancia al estilo de case. 
 
+```bash
+> try 1 of
+> N when N >= 1 -> uno_o_mayor;
+> N when N < 1 -> menor_de_uno
+> end.
+```
 
 
